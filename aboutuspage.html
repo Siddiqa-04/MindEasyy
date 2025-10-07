@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About MindConnect - Professional Platform</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+     <!-- Bootstrap Icons CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+
+    <style>
+        :root {
+            /* Slightly refined color palette for a professional, calm aesthetic */
+            --mc-primary:#58b3c9;  /* A slightly softer Teal */
+            --mc-secondary: #7DE2D1; /* Light Aqua Accent */
+            --mc-dark: black; /* Deep Teal/Green */
+            --mc-light-bg: #f5fcfb; /* Very light background */
+            --mc-text-dark: #333;
+        }
+
+        body {
+      font-family: "Poppins", "Roboto", "Open Sans", sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #ffffff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Navbar links */
+    .navbar-nav .nav-link {
+      font-weight: 600;
+      color: #333333 !important;
+      margin-right: 20px;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #56c0c9 !important;
+    }
+    .navbar-nav .nav-link.active {
+      color: #56c0c9 !important;
+    }
+
+    /* Buttons common style */
+    .btn-custom {
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 8px 20px;
+      text-decoration: none;
+      transition: all 0.3s ease-in-out;
+      margin-left: 8px;
+      font-size: 1rem;
+    }
+
+    /* Appointment button */
+    .btn-appointment {
+      background-color: #56c0c9;
+      color: #fff;
+    }
+    .btn-appointment:hover {
+      background-color: #3ba9b2;
+    }
+
+    /* Login button */
+    .btn-login {
+      background-color: transparent;
+      border: 1px solid #56c0c9;
+      color: #56c0c9;
+    }
+    .btn-login:hover {
+      background-color: #56c0c9;
+      color: #fff;
+    }
+
+    /* AI Assistance as link style */
+    .ai-link {
+      font-weight: 600;
+      color: #38b271;
+      text-decoration: none;
+      margin-right: 20px;
+      display: flex;
+      align-items: center;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+    .ai-link i {
+      margin-right: 6px;
+      font-size: 1.2rem;
+    }
+    .ai-link:hover {
+      color: #4caf50;
+      text-decoration: underline;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+    }
+
+       
+       .hero {
+      position: relative;
+      height: 400px; /* small height */
+      background-image: url(bg1.jpg); /* your image */
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    /* bluish overlay effect */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(86, 192, 201, 0.5); /* bluish overlay */
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 60px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb {
+      display: inline-block;
+      background-color: #4caf50;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .breadcrumb:hover {
+      background-color: #56c0c9;
+    }
+       
+        /* Style for the checklist items */
+        .focus-checklist .list-group-item {
+            border: none;
+            padding: 0.5rem 0;
+            background-color: transparent;
+        }
+        .focus-checklist i {
+            color: var(--mc-primary);
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Main Content Styling */
+        .section-heading {
+            font-size: 2.8em;
+            font-weight: 800;
+            color: var(--mc-dark);
+            margin-bottom: 30px;
+        }
+        
+        /* NEW: Core Focus Section Styling */
+        .focus-section {
+            padding: 4rem 0;
+            background-color: #ffffff; /* White background for this section */
+        }
+        .focus-image-container {
+            position: relative;
+            padding-bottom: 75%; /* 4:3 aspect ratio */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .focus-image-container img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .image-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: #ffffff;
+            background-color: rgba(51, 153, 137, 0.7); /* Primary color overlay */
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #ffffff;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .image-play-icon:hover {
+            background-color: var(--mc-dark);
+        }
+
+
+        /* Split Block Styling (Philosophy + Team Callout) - Section 3.2 */
+        .split-callout-block {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+            min-height: 450px; /* Give it a nice minimum height */
+            background: #ffffff;
+        }
+
+        .split-panel-left {
+            background-color: var(--mc-dark); /* Deep Teal */
+            color: #ffffff;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .split-panel-left h2 {
+            font-weight: 800;
+            color: var(--mc-secondary); /* Highlighted text */
+        }
+        .split-panel-left .lead {
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .split-panel-left .principle-icon {
+            color: var(--mc-secondary);
+            font-size: 1.5rem;
+        }
+        .split-panel-left .fw-bold {
+            color: #ffffff;
+        }
+
+        .split-panel-right {
+            background-color: var(--mc-light-bg); /* Very Light Background */
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .split-panel-right h3 {
+            color: var(--mc-primary);
+            font-weight: 700;
+        }
+        
+        /* Aesthetic Card Styling */
+        .value-card {
+            border: 1px solid rgba(51, 153, 137, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0.75rem 1.5rem rgba(51, 153, 137, 0.15) !important;
+        }
+
+        .value-card i {
+            color: var(--mc-primary);
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+
+        /* Technology Card Styling (Unchanged) */
+        .technology-card {
+            background-color: var(--mc-light-bg);
+            border-left: 5px solid var(--mc-secondary);
+        }
+        .technology-card i {
+            color: var(--mc-primary);
+            font-size: 3.5em;
+        }
+        
+        /* NEW AESTHETIC BLOCK: Full-Width Testimonial/Quote Block */
+        .testimonial-block {
+            background-color: var(--mc-dark); /* Dark background for high contrast */
+            color: #ffffff;
+            padding: 4rem 0;
+            box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .testimonial-block h3 {
+            font-weight: 700;
+            color: var(--mc-secondary);
+        }
+        .testimonial-quote {
+            font-size: 1.8em;
+            font-style: italic;
+            font-weight: 300;
+            line-height: 1.4;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .testimonial-cite {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--mc-secondary);
+            margin-top: 15px;
+        }
+        
+          /* footer */
+        .footer {
+      font-family: 'Poppins', 'Roboto', 'Open Sans', sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+      padding: 60px 0 20px;
+    }
+    /* Footer headers */
+    .footer-title {
+      color: #56c0c9;
+      font-weight: 600;
+      font-size: 1.3rem; /* Proper font size */
+      margin-bottom: 15px;
+      display: inline-block;
+      position: relative;
+      padding-bottom: 5px;
+    }
+    /* Underline */
+    .footer-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 70px; /* length of underline */
+      height: 3px; /* thickness */
+      background-color: #4caf50; /* green underline */
+      border-radius: 2px;
+    }
+
+    .footer-link {
+      color: #333333;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-link:hover {
+      color: #56c0c9;
+    }
+    .social-icon {
+      color: #333333;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+    .social-icon:hover {
+      color: #56c0c9;
+    }
+    .footer-divider {
+      border-top: 1px solid #3ba9b2;
+      margin: 10px 0;
+    }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 991.98px) {
+            .split-callout-block {
+                min-height: auto;
+            }
+            .split-panel-left, .split-panel-right {
+                padding: 2rem;
+            }
+            .hero-content h1 {
+                font-size: 3em;
+            }
+            .header {
+                height: auto; 
+                padding: 10px 0;
+            }
+            body {
+                padding-top: 90px;
+            }
+            .section-heading {
+                font-size: 2.2em;
+            }
+            .testimonial-quote {
+                font-size: 1.4em;
+            }
+            .testimonial-block {
+                padding: 3rem 0;
+            }
+            .focus-image-container {
+                margin-bottom: 2rem;
+            }
+
+            
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container"> <!-- Use container for spacing on left/right -->
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <i class="bi bi-heart-pulse-fill me-2" style="font-size: 1.8rem; color: #56c0c9;"></i>
+      <h3 class="mb-0 fw-bold" style="color: #56c0c9;">MindEase</h3>
+    </a>
+
+    <!-- Toggle button for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu Items -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="aboutuspage.html">ABOUT US</a></li>
+        <li class="nav-item"><a class="nav-link" href="resources.html">RESOURCES</a></li>
+        <li class="nav-item"><a class="nav-link" href="psychologist.html">PSYCHOLOGIST</a></li>
+        <li class="nav-item"><a class="nav-link" href="contactus.html">CONTACT</a></li>
+      </ul>
+
+      <!-- Right side items -->
+      <div class="d-flex align-items-center">
+        <a href="#chatbot" class="ai-link"><i class="bi bi-robot"></i>AI Assistance</a>
+        <a href="appointment.html" class="btn-custom btn-appointment">Appointment</a>
+        <a href="login.html" class="btn-custom btn-login">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- 2. Hero Banner (80vh Teal) -->
+<section class="hero">
+    <div class="hero-content">
+      <h1>About Us</h1>
+      <a href="#" class="breadcrumb">Home → About Us</a>
+    </div>
+  </section>
+
+<!-- 3. Main Content Sections -->
+<main class="py-2">
+    <div class="container">
+
+        <!-- ============================================== -->
+        <!-- 3.1. NEW: Core Focus and Expertise (Inspired by uploaded image) -->
+        <!-- ============================================== -->
+        <section class="focus-section">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <!-- Image and Play Button -->
+                    <div class="focus-image-container">
+                        <img src="https://placehold.co/800x600/f5fcfb/339989?text=Therapist+in+Session" 
+                             alt="Therapist consulting a client" class="img-fluid"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/f5fcfb/339989?text=Therapy+Session';">
+                        <div class="image-play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <p class="text-pre-heading fw-bold mb-1" style="color: #5cb85c !important;">WHO WE ARE</p>
+                    <h2 class="section-heading mb-4">
+                        Tell us and we shall find you a way.
+                    </h2>
+                    <p class="lead text-secondary mb-4">
+                        MindConnect offers personalized care across a broad spectrum of mental health needs, ensuring you are matched with an expert therapist specialized in your specific challenges.
+                    </p>
+
+                    <div class="row focus-checklist">
+                        <div class="col-md-6">
+                            <ul class="list-group" >
+                                <li class="list-group-item"><i class="fas fa-check-circle"  style="color: #5cb85c !important;"></i> Anxiety and Depression</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle" style="color: #5cb85c !important;"></i> Relationships Issues</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle" style="color: #5cb85c !important;"></i> Substance Abuse</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle" style="color: #5cb85c !important;"></i> Parenting Challenges</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-group">
+                                <li class="list-group-item"><i class="fas fa-check-circle " style="color: #5cb85c !important;"></i> Trauma/Abuse/PTSD</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle" style="color: #5cb85c !important;"></i> Grief and Bereavement</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle " style="color: #5cb85c !important;"></i> Phase of Life Transitions</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle" style="color: #5cb85c !important;"></i> Stress Management</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a href="#" class="btn cta-button text-white mt-4 shadow-sm">
+                        Find Your Specialized Therapist
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- --- -->
+
+        <!-- ============================================== -->
+        <!-- 3.2. MERGED: Philosophy and Team Callout (Aesthetic Split Block) -->
+        <!-- ============================================== -->
+        
+        
+        <!-- --- -->
+
+        <!-- ============================================== -->
+        <!-- 3.3. Core Values Grid (The Pillars) -->
+        <!-- ============================================== -->
+        <h2 class="section-heading text-center pt-5">The Foundation of Our Commitment</h2>
+        <div class="row g-4 mb-5 pb-5">
+            <div class="col-md-4">
+                <div class="p-4 bg-white rounded-3 shadow-sm h-100 value-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h4 class="fw-bold">Client-Centric Security</h4>
+                    <p class="text-muted small mb-0">We utilize end-to-end encryption and adhere to strict privacy standards to ensure all your communication and data remain completely confidential.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-white rounded-3 shadow-sm h-100 value-card">
+                    <i class="fas fa-sitemap"></i>
+                    <h4 class="fw-bold">Seamless Matching</h4>
+                    <p class="text-muted small mb-0">Our smart algorithm matches you with the ideal therapist based on your needs, location, and therapeutic preferences, maximizing compatibility and outcomes.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-white rounded-3 shadow-sm h-100 value-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h4 class="fw-bold">Affordability & Access</h4>
+                    <p class="text-muted small mb-0">We offer transparent pricing, insurance verification, and various subscription models to make high-quality mental health support accessible to everyone.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- --- -->
+
+        <!-- ============================================== -->
+        <!-- 3.4. How Our Technology Works (UPDATED: AI Assistant) -->
+        <!-- ============================================== -->
+        <h2 class="section-heading text-center pt-5">The MindConnect Difference: Technology</h2>
+        <p class="text-center text-secondary mb-5" style="max-width: 800px; margin: 0 auto 3rem auto;">
+            We are a fully integrated platform utilizing the best of modern technology to enhance your therapeutic journey and daily emotional support.
+        </p>
+
+        <div class="row g-4 mb-5 pb-5">
+            <div class="col-md-4">
+                <div class="p-4 rounded-3 technology-card shadow-sm h-100">
+                    <i class="fas fa-robot mb-3"></i>
+                    <h4 class="fw-bold text-aesthetic" style="color:black">AI Companion Support</h4>
+                    <p class="text-muted small mb-0">Available 24/7 for mood check-ins, guided exercises, and immediate coping strategies between scheduled sessions.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-3 technology-card shadow-sm h-100">
+                    <i class="fas fa-calendar-alt mb-3"></i>
+                    <h4 class="fw-bold text-aesthetic" style="color:black">Easy Scheduling</h4>
+                    <p class="text-muted small mb-0">View therapist availability in real-time, book, reschedule, and manage all appointments instantly from your dashboard.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-3 technology-card shadow-sm h-100">
+                    <i class="fas fa-book-open mb-3"></i>
+                    <h4 class="fw-bold text-aesthetic" style="color:black">Personalized Skill Library</h4>
+                    <p class="text-muted small mb-0">Curated articles, mindfulness guides, and cognitive behavioral exercises tailored instantly to your unique therapeutic goals and needs.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- ============================================== -->
+    <!-- 3.5. NEW Aesthetic Full-Width Testimonial Block -->
+    <!-- ============================================== -->
+   
+
+    <section class="testimonial-block" style="background-color: #58b3c9; padding: 60px 20px;">
+    <div class="container text-center">
+        <h3 class="mb-4" style="color: black; font-weight: 600;">A Therapist's Perspective</h3>
+        
+        <blockquote class="testimonial-quote" style="color: white; font-style: italic; font-size: 1.5rem; max-width: 800px; margin: 0 auto 20px auto;">
+            &ldquo;MindConnect doesn't just connect clients and clinicians; it provides the robust, confidential framework necessary for truly transformative care. It's the future of therapy.&rdquo;
+        </blockquote>
+        
+        <cite class="testimonial-cite d-block" style="color: white; font-size: 1rem; font-weight: 300;">- Dr. Anya Sharma, Clinical Director</cite>
+    </div>
+</section>
+</main>
+
+
+  <!-- footer -->
+     <footer class="footer">
+  <div class="container">
+    <div class="row">
+      <!-- About -->
+      <div class="col-md-4 mb-2 fw-bold">
+        <h5 class="footer-title">MindEase</h5>
+        <p>Your trusted mental health support platform. We connect you with professional psychologists and AI-assisted guidance for better well-being.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2 mb-2 ">
+        <h6 class="footer-title">Quick Links</h6>
+        <ul class="list-unstyled fw-bold">
+          <li><a href="#" class="footer-link">Home</a></li>
+          <li><a href="#" class="footer-link">About Us</a></li>
+          <li><a href="#" class="footer-link">Service</a></li>
+          <li><a href="#" class="footer-link">Psychologist</a></li>
+          <li><a href="#" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-3 mb2 fw-bold">
+        <h6 class="footer-title">Contact Us</h6>
+        <p>Email: support@therapica.com</p>
+        <p>Phone: +91 12345 67890</p>
+        <p>Address: 123 Wellness Street, City, India</p>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-md-3 mb-2 fw-bold">
+        <h6 class="footer-title">Follow Us</h6>
+        <div class="d-flex gap-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+    
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 MindEase. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<!-- Bootstrap JS Bundle (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Psychology Practice</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+    }
+    /* Navbar */
+    .navbar {
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .navbar-nav .nav-link {
+      font-weight: 600;
+      margin-right: 20px;
+      color: #333 !important;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #249ea9 !important;
+    }
+    .btn-appointment {
+      background-color: #249ea9;
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-appointment:hover {
+      background-color: #1f5b51;
+    }
+    .btn-login {
+      border: 1px solid #249ea9;
+      color: #249ea9;
+      font-weight: 600;
+    }
+    .btn-login:hover {
+      background-color: #249ea9;
+      color: #fff;
+    }
+    .ai-link {
+      font-weight: 600;
+      color: #38b271;
+      margin-right: 15px;
+    }
+    .ai-link:hover {
+      text-decoration: underline;
+      color: #249e60;
+    }
+
+
+     .hero {
+      position: relative;
+      height: 400px; /* small height */
+      background-image: url(bg1.jpg); /* your image */
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    /* bluish overlay effect */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(86, 192, 201, 0.5); /* bluish overlay */
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 60px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb {
+      display: inline-block;
+      background-color: #4caf50;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .breadcrumb:hover {
+      background-color: #56c0c9;
+    }
+   
+    /* Team Section */
+    .therapist-card {
+      overflow: hidden;
+      position: relative;
+      border-radius: 0.75rem;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      height: 300px;
+      
+    }
+    .therapist-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .therapist-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      opacity: 0;
+      background-color: rgba(36, 158, 169, 0.95);
+      transition: height 0.4s ease-out, opacity 0.3s ease 0.1s;
+      color: white;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+    }
+    .therapist-card:hover .therapist-overlay {
+      height: 60%;
+      opacity: 1;
+    }
+
+    .therapist-card img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+    .social-icons a {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.2);
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      transition: background-color 0.3s;
+      text-decoration: none;
+    }
+    .social-icons a:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Mission Section */
+    .mission-wrapper {
+      background-color: #E8F7F9;
+      padding: 4rem 2rem;
+    }
+    .mission-heading {
+      color: #249ea9;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .mission-subheading {
+      font-size: 1.5rem;
+      font-weight: 600;
+      border-left: 4px solid #249ea9;
+      padding-left: 10px;
+      color: #1F5B51;
+      margin-bottom: 1rem;
+    }
+    .mission-text-content {
+      font-size: 1.1rem;
+      color: #374151;
+    }
+
+     /* footer */
+        .footer {
+      font-family: 'Poppins', 'Roboto', 'Open Sans', sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+      padding: 60px 0 20px;
+    }
+    /* Footer headers */
+    .footer-title {
+      color: #56c0c9;
+      font-weight: 600;
+      font-size: 1.3rem; /* Proper font size */
+      margin-bottom: 15px;
+      display: inline-block;
+      position: relative;
+      padding-bottom: 5px;
+    }
+    /* Underline */
+    .footer-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 70px; /* length of underline */
+      height: 3px; /* thickness */
+      background-color: #4caf50; /* green underline */
+      border-radius: 2px;
+    }
+
+    .footer-link {
+      color: #333333;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-link:hover {
+      color: #56c0c9;
+    }
+    .social-icon {
+      color: #333333;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+    .social-icon:hover {
+      color: #56c0c9;
+    }
+    .footer-divider {
+      border-top: 1px solid #3ba9b2;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <i class="fas fa-heartbeat me-2" style="font-size: 1.6rem; color: #249ea9;"></i>
+      <h4 class="mb-0 fw-bold" style="color:#249ea9;">MindEase</h4>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="aboutuspage.html">ABOUT US</a></li>
+        <li class="nav-item"><a class="nav-link" href="resources.html">RESOURCES</a></li>
+        <li class="nav-item"><a class="nav-link" href="psychologist.html">PSYCHOLOGIST</a></li>
+        <li class="nav-item"><a class="nav-link" href="contactus.html">CONTACT</a></li>
+      </ul>
+      <div class="d-flex align-items-center">
+        <a href="#chatbot" class="ai-link"><i class="fas fa-robot me-1"></i>AI Assistance</a>
+        <a href="appointment.html" class="btn btn-appointment ms-2">Appointment</a>
+        <a href="login.html" class="btn btn-login ms-2">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+ <section class="hero">
+    <div class="hero-content">
+      <h1>Psychologist</h1>
+      <a href="#" class="breadcrumb">Home → Psychologist</a>
+    </div>
+  </section>
+
+<!-- Meet the Team -->
+<section class="py-5 bg-white">
+  <div class="container text-center">
+    <p class="text-uppercase fw-semibold mb-2" style="color:#249ea9;">Meet the Team</p>
+    <h2 class="fw-bold mb-3">Our Licensed Psychologists</h2>
+    <p class="text-muted mb-5">We are a dedicated team of licensed experts committed to providing compassionate and effective psychological support tailored to your unique needs.</p>
+
+    <div class="row g-4">
+      <!-- Psychologist 1: Jane D Adams -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="therapist-card">
+          <img src="psy2.jpg" alt="Jane Adams" class="w-full h-full object-cover rounded-t-xl aspect-[4/5] min-h-[250px]" 
+               onerror="this.onerror=null;this.src='https://placehold.co/400x500/249ea9/ffffff?text=Jane+Adams';">
+          <div class="therapist-overlay">
+            <h5 class="fw-bold">Jane D Adams</h5>
+            <p>Professional Psychologist</p>
+            <div class="social-icons d-flex gap-2">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Psychologist 2: Steve M Davis -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="therapist-card">
+          <img src="psy3.jpg" alt="Steve M Davis" class="w-full h-full object-cover rounded-t-xl aspect-[4/5] min-h-[250px]" 
+               onerror="this.onerror=null;this.src='https://placehold.co/600x600/249ea9/ffffff?text=Steve+Davis';">
+          <div class="therapist-overlay">
+            <h5 class="fw-bold">Steve M Davis</h5>
+            <p>Psychologist</p>
+            <div class="social-icons d-flex gap-2">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Psychologist 3: Sarah L Evans -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="therapist-card">
+          <img src="psy4.jpg" alt="Sarah L Evans" class="w-full h-full object-cover rounded-t-xl aspect-[4/5] min-h-[250px]" 
+               onerror="this.onerror=null;this.src='https://placehold.co/600x600/249ea9/ffffff?text=Sarah+Evans';">
+          <div class="therapist-overlay">
+            <h5 class="fw-bold">Sarah L Evans</h5>
+            <p>Counseling Specialist</p>
+            <div class="social-icons d-flex gap-2">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Psychologist 4: Wei M Chen -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="therapist-card">
+          <img src="psy2.jpg" alt="Wei M Chen" class="w-full h-full object-cover rounded-t-xl aspect-[4/5] min-h-[250px]" 
+               onerror="this.onerror=null;this.src='https://placehold.co/600x600/249ea9/ffffff?text=Wei+Chen';">
+          <div class="therapist-overlay">
+            <h5 class="fw-bold">Wei M Chen</h5>
+            <p>Clinical Psychologist</p>
+            <div class="social-icons d-flex gap-2">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Psychologist 5: Mark B Wilson -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="therapist-card">
+          <img src="psy4.jpg" alt="Mark B Wilson" class="w-full h-full object-cover rounded-t-xl aspect-[4/5] min-h-[250px]">
+          <div class="therapist-overlay">
+            <h5 class="fw-bold">Mark B Wilson</h5>
+            <p>Child Specialist</p>
+            <div class="social-icons d-flex gap-2">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Psychologist 6: Emily R Stone -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="therapist-card">
+          <img src="psy2.jpg" alt="Emily R Stone" class="w-full h-full object-cover rounded-t-xl aspect-[4/5] min-h-[250px]">
+          <div class="therapist-overlay">
+            <h5 class="fw-bold">Emily R Stone</h5>
+            <p>Family Therapist</p>
+            <div class="social-icons d-flex gap-2">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Psychologist 7: Omar A Khan -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="therapist-card">
+          <img src="psy3.jpg" alt="Omar A Khan" class="w-full h-full object-cover rounded-t-xl aspect-[4/5] min-h-[250px]" 
+               onerror="this.onerror=null;this.src='https://placehold.co/600x600/249ea9/ffffff?text=Omar+Khan';">
+          <div class="therapist-overlay">
+            <h5 class="fw-bold">Omar A Khan</h5>
+            <p>Trauma Specialist</p>
+            <div class="social-icons d-flex gap-2">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Psychologist 8: Lisa P Green -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="therapist-card">
+          <img src="psy4.jpg" alt="Lisa P Green" class="w-full h-full object-cover rounded-t-xl aspect-[4/5] min-h-[250px]">
+          <div class="therapist-overlay">
+            <h5 class="fw-bold">Lisa P Green</h5>
+            <p>Neuropsychologist</p>
+            <div class="social-icons d-flex gap-2">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Mission -->
+<section class="mission-wrapper">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h2 class="mission-heading">Empowering Change.</h2>
+      </div>
+      <div class="col-md-6">
+        <h3 class="mission-subheading">Making high-quality, personalized care accessible to everyone.</h3>
+        <p class="mission-text-content">
+          We remove barriers to mental wellness by blending clinical excellence with user-friendly technology.
+          Our core value is <b>empowerment</b>, giving clients the tools and insight needed to navigate life's challenges independently.
+          We offer flexible scheduling, diverse specialists, and a secure platform, ensuring support is available whenever and wherever you need it most.
+          Our goal is to equip you for long-term emotional resilience.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+   <!-- footer -->
+     <footer class="footer">
+  <div class="container">
+    <div class="row">
+      <!-- About -->
+      <div class="col-md-4 mb-2 fw-bold">
+        <h5 class="footer-title">MindEase</h5>
+        <p>Your trusted mental health support platform. We connect you with professional psychologists and AI-assisted guidance for better well-being.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2 mb-2 ">
+        <h6 class="footer-title">Quick Links</h6>
+        <ul class="list-unstyled fw-bold">
+          <li><a href="#" class="footer-link">Home</a></li>
+          <li><a href="#" class="footer-link">About Us</a></li>
+          <li><a href="#" class="footer-link">Service</a></li>
+          <li><a href="#" class="footer-link">Psychologist</a></li>
+          <li><a href="#" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-3 mb2 fw-bold">
+        <h6 class="footer-title">Contact Us</h6>
+        <p>Email: support@therapica.com</p>
+        <p>Phone: +91 12345 67890</p>
+        <p>Address: 123 Wellness Street, City, India</p>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-md-3 mb-2 fw-bold">
+        <h6 class="footer-title">Follow Us</h6>
+        <div class="d-flex gap-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+    
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 MindEase. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

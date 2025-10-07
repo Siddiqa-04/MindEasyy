@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup - Doctor Appointment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f8fb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-container {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      overflow: hidden;
+      background: #fff;
+    }
+    .auth-image {
+      flex: 1;
+      min-width: 300px;
+      background: url('psy2.jpg') center center/cover no-repeat;
+    }
+    .auth-form {
+      flex: 1;
+      min-width: 300px;
+      padding: 50px;
+    }
+    .auth-form h2 {
+      color: #007bff;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .form-control {
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+    .btn-auth {
+      width: 100%;
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(135deg, #00bcd4, #007bff);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      transition: 0.3s ease;
+    }
+    .btn-auth:hover {
+      background: linear-gradient(135deg, #0097a7, #0056b3);
+      transform: scale(1.05);
+    }
+    .auth-switch {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .auth-switch a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    @media (max-width: 768px) {
+      .auth-container { flex-direction: column; }
+      .auth-image { height: 250px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-container">
+  <div class="auth-image"></div>
+  <div class="auth-form">
+    <h2>Sign Up</h2>
+    <form id="signupForm">
+      <input type="text" id="signupName" class="form-control" placeholder="Full Name" required>
+      <input type="email" id="signupEmail" class="form-control" placeholder="Email" required>
+      <input type="password" id="signupPassword" class="form-control" placeholder="Password" required>
+      <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Confirm Password" required>
+      <button type="submit" class="btn-auth">Sign Up</button>
+    </form>
+    <div class="auth-switch">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- Success/Error Modal -->
+<div class="modal fade" id="signupModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="signupModalLabel"><i class="bi bi-check-circle-fill me-2"></i>Success</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center" id="signupModalMessage">
+        <!-- Message inserted via JS -->
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const signupModal = new bootstrap.Modal(document.getElementById('signupModal'));
+  const modalMessage = document.getElementById('signupModalMessage');
+
+  document.getElementById("signupForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    let name = document.getElementById("signupName").value.trim();
+    let email = document.getElementById("signupEmail").value.trim();
+    let password = document.getElementById("signupPassword").value.trim();
+    let confirmPassword = document.getElementById("signupConfirmPassword").value.trim();
+
+    if(password !== confirmPassword) {
+      modalMessage.innerHTML = "⚠️ Passwords do not match!";
+      signupModal.show();
+      return;
+    }
+
+    try {
+      let res = await fetch("http://localhost:5000/api/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password })
+      });
+
+      let data = await res.json();
+      modalMessage.innerHTML = (data.success ? "✅ " : "❌ ") + data.message;
+      signupModal.show();
+      if(data.success) {
+        document.getElementById("signupForm").reset();
+        setTimeout(()=> window.location.href="login.html", 2000);
+      }
+    } catch (err) {
+      modalMessage.innerHTML = "⚠️ Error: " + err.message;
+      signupModal.show();
+    }
+  });
+</script>
+</body>
+</html>
